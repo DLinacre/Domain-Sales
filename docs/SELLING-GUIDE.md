@@ -17,11 +17,10 @@
 2. **Registrar Transfer:** Moves the domain from one company (e.g., Fasthosts) to another (e.g., GoDaddy).
 3. **Registrant Ownership Transfer:** Legally changes the **owner's name** to the buyer.
 
-### How Each Extension Transfers
+### How Each Extension Transfers (Separating Registrar vs Registrant Transfers)
 - **`.uk` and `.co.uk` (Nominet):**
-  - Moving registrar currently uses an **IPS Tag** change (free at Fasthosts).
-  - **Important Upcoming Change:** From **9 February 2027**, Nominet is switching from IPS tags to **Transfer Authorisation Codes (TAC)** (the same system as `.com`).
-  - Changing the legal owner via Nominet Online Services costs **£10 + VAT (£12)** — you can select **the buyer** to pay this fee.
+  1. **Registrar Transfer (Moving Between Companies):** Moves the domain from your registrar (e.g., Fasthosts) to the buyer's registrar. Currently uses an **IPS Tag** change (**£0 / free** at Fasthosts). *Upcoming change:* From **9 February 2027**, Nominet switches from IPS tags to **Transfer Authorisation Codes (TAC)**. A registrar transfer alone does **not** change the legal owner's name.
+  2. **Registrant Ownership Transfer (Changing the Legal Owner):** Formally changes the legal owner on Nominet's register from you to the buyer via Nominet Online Services. Costs **£10 + VAT (£12)**, and you can select **the buyer** to pay this fee.
 - **`.info` and `.store` (ICANN):**
   - Unlock the domain at your registrar and give the marketplace's transfer agent the **EPP / Authorisation Code**. Usually £0 for the seller.
 

@@ -34,11 +34,10 @@
 ---
 
 ## 2. `ev-bot.uk`
-**Risk Level:** **LOW**  
-**Assessment:** **POSSIBLE PROSPECT**
+**Risk Level:** **UNVERIFIED (Legal Check Not Completed)**  
+**Assessment:** **POTENTIAL PROSPECT - LEGAL CHECK NOT COMPLETED**
 
 ### Key Evidence
 - "EV" (Electric Vehicle) and "Bot" (robot / chatbot / automation) are common generic/descriptive terms.
 - A US company, **EV Bots, Inc.** (`evbots.tech`, founded 2022, Chattanooga, TN), operates in autonomous EV charging robotics ([RobotToday, Nov 2026](https://robottoday.com/suppliers-discovery/ev-bots-inc)).
-- Owning a generic descriptive `.uk` domain is generally lawful as long as you do **not** impersonate EV Bots, Inc., use their logo, or make misleading claims.
-- Safe to list on Sedo/Afternic with a neutral, descriptive listing focused on UK electric-vehicle automation, chatbots, or robotics.
+- **Important:** A formal UK IPO trademark search for `ev-bot` / `evbot` has **not yet been completed**. Before listing or contacting any potential buyers, check the free [UK IPO Trademark Search](https://trademarks.ipo.gov.uk/ipo-tmtext) and do **not** impersonate EV Bots, Inc. or make misleading claims.

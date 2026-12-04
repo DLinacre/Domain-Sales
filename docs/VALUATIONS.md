@@ -7,7 +7,7 @@
 
 ## 1. Domain-by-Domain Pricing Scenarios
 
-### `ev-bot.uk` (Assessment: **POSSIBLE PROSPECT** | Cost: ~£17)
+### `ev-bot.uk` (Assessment: **POTENTIAL PROSPECT - LEGAL CHECK NOT COMPLETED** | Cost: ~£17)
 
 | Scenario | Asking Price (GBP) | Expected Sedo Fee (10% Parked Buy Now) | Estimated Net Proceeds (GBP)* | Notes |
 |----------|--------------------|----------------------------------------|-------------------------------|-------|

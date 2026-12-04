@@ -47,7 +47,7 @@
 
 ## 3. Commercial Usefulness & Potential Buyers
 
-### `ev-bot.uk` — **POSSIBLE PROSPECT**
+### `ev-bot.uk` — **POTENTIAL PROSPECT - LEGAL CHECK NOT COMPLETED**
 - **Meaning:** Electric Vehicle (EV) + Bot (autonomous charging robot, fleet automation, or EV customer-service chatbot).
 - **Strengths:** Short (6 characters + hyphen), clear UK market focus (`.uk`), growing EV charging and robotics sector.
 - **Weaknesses:** Contains a hyphen (reduces buyer demand significantly) and uses `.uk` rather than `.co.uk` or `.com`.
