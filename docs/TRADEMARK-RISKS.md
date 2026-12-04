@@ -19,8 +19,10 @@
      - `tiktok18plus.me` — Transferred ([WIPO DME2025-0029](https://www.wipo.int/amc/en/domains/decisions/pdf/2025/dme2025-0029.pdf))
      - `tiktok18.biz` — Transferred ([WIPO D2023-3979](https://www.wipo.int/amc/en/domains/decisions/pdf/2023/d2023-3979.pdf))
      - `tiktok18apk.live` — Transferred ([WIPO D2024-0241](https://www.wipo.int/amc/en/domains/decisions/pdf/2024/d2024-0241.pdf))
-3. **Current Live Website on `onlytok.uk` (CRITICAL):**
-   - As of 4 December 2026, `onlytok.uk` displays a live page stating: *"Official Platform · @onlytokgirls on TikTok · 18+ Verified Talent Only"*.
+3. **Current Live Website on `onlytok.uk` (DIRECTLY VERIFIED 4 December 2026):**
+   - Directly fetched `https://onlytok.uk/` on 4 December 2026.
+   - **Verified page title:** `ONLYTOK — Discover Your Next Favourite Creator (@onlytokgirls)`
+   - **Verified live page text:** *"Official Platform · @onlytokgirls on TikTok · 18+ Verified Talent Only"*, *"Strictly 18+ verified creators"*, *"Breakout artists and digital performers making waves on TikTok"*, with direct links to `https://www.tiktok.com/@onlytokgirls`.
    - In a UDRP or Nominet DRS complaint, a live page referencing TikTok and 18+ creators is strong evidence of targeting a famous trademark ("bad faith").
 
 ### Practical Guidance

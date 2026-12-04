@@ -41,3 +41,24 @@
 ### Recommendation
 1. **Primary Marketplace: Sedo** (Buy Now + parked at Sedo = **10% commission, £0 upfront, £0 minimum fee**).
 2. **Secondary Option (for `ev-bot.uk` if listed above £100): Afternic** (remember to **opt out of Boost** to avoid the extra 5% fee).
+
+---
+
+## 3. UK Seller Payout Rules (Verified 4 December 2026)
+
+### Sedo (via Adyen — updated October 2026)
+- **UK Bank Transfer:** **Yes** (direct via Adyen, £0 fee from Sedo).
+- **PayPal:** **No** for marketplace or SedoMLS domain sales (ended October 2026; PayPal is only for parking/brokerage).
+- **Seller Verification (KYC):** **Required** (free, one-time, triggered after your first sale; requires name, address, bank details, and optionally ID/passport; takes a few minutes to 2 days).
+- **Minimum Payout:** £20 / $20 / €20.
+- **When Money Is Released:** Typically the **next working day** after domain transfer and KYC verification complete.
+- **Buyer-Paid Transfer Costs:** Yes — Fasthosts IPS tag change is £0, and Nominet's £10 + VAT (£12) registrant transfer fee can be set to be paid by the **buyer**.
+- **Source:** [Sedo Seller Verification](https://sedo.com/uk/verify-now/), [DomainGang (22 Oct 2026)](https://domaingang.com/domain-news/sedo-introduces-seller-verification-new-kyc-rules-and-changes-to-domain-payouts/).
+
+### Afternic (via Tipalti — verified March/April 2026)
+- **PayPal:** **Yes**, **$0.00 fee**, **$25 minimum threshold** (best payout option for UK sellers on Afternic).
+- **eCheck (non-US):** **Yes**, **$5.00 fee**, **$25 minimum threshold**.
+- **Wire Transfer (non-US):** **Yes**, **$20–$26 fee** (avoid for small sales).
+- **Seller Verification:** **Required** — UK sellers must complete **IRS Form W-8BEN** (non-US citizen tax form) in Payment Settings.
+- **When Money Is Released:** After domain delivery completes (0–20 days).
+- **Source:** [Afternic Supported Payout Methods](https://help.afternic.com/s/article/Supported-payment-methods-and-fees).
