@@ -106,7 +106,12 @@ def test_sedo_helper_and_version_stamp():
     html = read("index.html")
     assert "sedo-helper-card" in html
     assert "btn-sedo-domain" in html
-    assert "Version 1.4" in html
+    assert "Version 2.0" in html
+    assert "official-links-card" in html
+    assert "https://dash.cloudflare.com/" in html
+    assert "https://www.nominet.uk/lookup/" in html
+    assert "https://www.afternic.com/" in html
+    assert "ipoNotes" in html
 
 
 if __name__ == "__main__":
