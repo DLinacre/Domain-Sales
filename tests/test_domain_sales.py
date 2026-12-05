@@ -88,6 +88,20 @@ def test_guided_wizard_and_copy_buttons():
     assert "daysUntilText" in html
 
 
+def test_accessibility_and_ipo_helper():
+    html = read("index.html")
+    assert "YOUR NEXT STEP" in html
+    assert "btn-read-aloud" in html
+    assert "speechSynthesis" in html
+    assert "Copy: EV-BOT" in html
+    assert "Copy: EVBOT" in html
+    assert "Copy: EV BOT" in html
+    assert "https://trademarks.ipo.gov.uk/ipo-tmtext" in html
+    csv_text = read("data/domains.csv")
+    assert "$5.30/yr (USD)" in csv_text
+    assert "4.20" not in csv_text
+
+
 if __name__ == "__main__":
     tests = [
         test_no_unsafe_innerhtml,
@@ -100,6 +114,7 @@ if __name__ == "__main__":
         test_payout_math,
         test_local_server_serves_index,
         test_guided_wizard_and_copy_buttons,
+        test_accessibility_and_ipo_helper,
     ]
     for fn in tests:
         fn()

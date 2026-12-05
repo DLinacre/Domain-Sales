@@ -37,8 +37,8 @@
       background: radial-gradient(circle at top right, #172554 0%, var(--bg) 48%);
       background-attachment: fixed;
       color: var(--text);
-      line-height: 1.55;
-      font-size: 16px;
+      line-height: 1.6;
+      font-size: 18px;
       -webkit-font-smoothing: antialiased;
     }
     code {
@@ -295,14 +295,40 @@
       </div>
 
       <div class="next-box" id="wizard-box">
-        <h2>Your One Next Step (<span id="wizard-progress">Step 1 of 5</span>)</h2>
-        <p id="wizard-title" style="margin: 0 0 8px 0; font-weight: 700; font-size: 1.08rem;"></p>
-        <p id="wizard-desc" style="margin: 0 0 12px 0;"></p>
+        <h2>YOUR NEXT STEP (<span id="wizard-progress">Step 1 of 4</span>)</h2>
+        <p id="wizard-title" style="margin: 0 0 8px 0; font-weight: 700; font-size: 1.15rem;"></p>
+        <p id="wizard-desc" style="margin: 0 0 14px 0;"></p>
         <div class="link-row">
           <a class="btn btn-secondary" id="wizard-link" target="_blank" rel="noopener noreferrer" style="display:none;"></a>
-          <button class="btn" id="btn-wizard-done">Mark Step Done &rarr; Next</button>
+          <button class="btn btn-secondary" id="btn-read-aloud">Read Aloud</button>
+          <button class="btn" id="btn-wizard-done">Done &rarr; Next Step</button>
           <button class="btn btn-secondary" id="btn-wizard-reset" style="display:none;">Start Over</button>
         </div>
+      </div>
+
+      <div class="card" id="ipo-helper-card">
+        <h2>UK Trademark Check Helper (for ev-bot.uk)</h2>
+        <p class="small" style="margin-top:0;">
+          1. Click <strong>Open Fresh UK IPO Search</strong> below.<br>
+          2. Click a copy button, paste it into the UK IPO search box, and press Search.<br>
+          3. Check <strong>EV-BOT</strong> first, then <strong>EVBOT</strong>, then <strong>EV BOT</strong>.
+        </p>
+        <div class="link-row">
+          <a class="btn" target="_blank" rel="noopener noreferrer" href="https://trademarks.ipo.gov.uk/ipo-tmtext">Open Fresh UK IPO Search</a>
+          <button class="btn btn-secondary" id="btn-copy-ev-bot">Copy: EV-BOT</button>
+          <button class="btn btn-secondary" id="btn-copy-evbot">Copy: EVBOT</button>
+          <button class="btn btn-secondary" id="btn-copy-ev-space">Copy: EV BOT</button>
+        </div>
+        <div class="notice notice-warn">
+          <strong>Simple guide:</strong> Look for live ("Registered" or "Pending") UK marks for software, AI, robotics, or electric vehicles. <strong>Important:</strong> Finding no results does <em>not</em> automatically guarantee a domain is legally clear.
+        </div>
+        <label for="ipo-notes" style="margin-top:10px;">Save what you found (optional — for review):</label>
+        <input type="text" id="ipo-notes" placeholder="e.g. No live UK trademarks found for EV-BOT, EVBOT, or EV BOT" />
+        <div class="link-row">
+          <button class="btn btn-secondary" id="btn-save-ipo">Save Notes</button>
+          <button class="btn btn-secondary" id="btn-copy-ipo">Copy Notes For Review</button>
+        </div>
+        <div id="ipo-msg" class="small" style="margin-top:6px;"></div>
       </div>
 
       <div class="card">
@@ -819,6 +845,44 @@
       wizardStep = 0;
       try { localStorage.setItem("ds_wizard_step_v1", "0"); } catch (e) {}
       renderWizard();
+    });
+
+    // Optional Read-Aloud Button (Built-in Browser Speech, £0 cost)
+    const readBtn = document.getElementById("btn-read-aloud");
+    readBtn.addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        readBtn.textContent = "Read Aloud Not Supported";
+        return;
+      }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        readBtn.textContent = "Read Aloud";
+        return;
+      }
+      const text = document.getElementById("wizard-title").textContent + ". " + document.getElementById("wizard-desc").textContent;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-GB";
+      utter.onend = () => { readBtn.textContent = "Read Aloud"; };
+      readBtn.textContent = "Stop Reading";
+      window.speechSynthesis.speak(utter);
+    });
+
+    // UK IPO Trademark Check Helper
+    const ipoInput = document.getElementById("ipo-notes");
+    try { ipoInput.value = localStorage.getItem("ds_ipo_notes_v1") || ""; } catch (e) {}
+
+    document.getElementById("btn-copy-ev-bot").addEventListener("click", (e) => copyText("EV-BOT", e.currentTarget));
+    document.getElementById("btn-copy-evbot").addEventListener("click", (e) => copyText("EVBOT", e.currentTarget));
+    document.getElementById("btn-copy-ev-space").addEventListener("click", (e) => copyText("EV BOT", e.currentTarget));
+
+    document.getElementById("btn-save-ipo").addEventListener("click", () => {
+      try { localStorage.setItem("ds_ipo_notes_v1", ipoInput.value.trim()); } catch (e) {}
+      document.getElementById("ipo-msg").textContent = "Saved on this device.";
+    });
+
+    document.getElementById("btn-copy-ipo").addEventListener("click", (e) => {
+      const note = ipoInput.value.trim() || "No notes entered yet.";
+      copyText("UK IPO Trademark Check (ev-bot.uk): " + note, e.currentTarget);
     });
 
     function daysUntilText(expiryStr) {
