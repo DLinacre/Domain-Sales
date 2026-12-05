@@ -250,17 +250,15 @@
         </div>
       </div>
 
-      <div class="next-box">
-        <h2>What To Do Next (One Simple Step)</h2>
-        <p style="margin: 0 0 10px 0;">
-          <strong>Find out who holds <code>ev-bot.uk</code> and when it expires.</strong>
-        </p>
-        <ol style="margin: 0 0 12px 18px; padding: 0;">
-          <li>Open your email inbox and search for <strong>ev-bot.uk</strong>.</li>
-          <li>Note the <strong>company name</strong> (registrar) and the <strong>expiry date</strong>.</li>
-          <li>Next, we will do a quick free UK IPO trademark check before listing <code>ev-bot.uk</code> on Sedo (£0 upfront).</li>
-        </ol>
-        <button class="btn" id="btn-go-domains">View My 5 Domains</button>
+      <div class="next-box" id="wizard-box">
+        <h2>Your One Next Step (<span id="wizard-progress">Step 1 of 5</span>)</h2>
+        <p id="wizard-title" style="margin: 0 0 8px 0; font-weight: 700; font-size: 1.08rem;"></p>
+        <p id="wizard-desc" style="margin: 0 0 12px 0;"></p>
+        <div class="link-row">
+          <a class="btn btn-secondary" id="wizard-link" target="_blank" rel="noopener noreferrer" style="display:none;"></a>
+          <button class="btn" id="btn-wizard-done">Mark Step Done &rarr; Next</button>
+          <button class="btn btn-secondary" id="btn-wizard-reset" style="display:none;">Start Over</button>
+        </div>
       </div>
 
       <div class="card">
@@ -702,7 +700,110 @@
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
-    document.getElementById("btn-go-domains").addEventListener("click", () => switchTab("domains"));
+
+    // Step-by-Step Guided Wizard (One Simple Step at a Time)
+    const WIZARD_STEPS = [
+      {
+        title: "1. Find out who holds ev-bot.uk and when it expires",
+        desc: "Open your email inbox, search for 'ev-bot.uk', and note the registrar company name and expiry date.",
+        linkText: "",
+        linkUrl: ""
+      },
+      {
+        title: "2. Run a free UK IPO trademark check for 'ev-bot'",
+        desc: "Click the button below, search 'ev-bot' and 'evbot' to make sure there is no conflicting UK trademark before listing.",
+        linkText: "Open Free UK IPO Search",
+        linkUrl: "https://trademarks.ipo.gov.uk/ipo-tmtext"
+      },
+      {
+        title: "3. Create a free Sedo account (£0 upfront)",
+        desc: "Sedo is free to join and free to list. You only pay 10% commission if your domain sells (Buy Now + parked).",
+        linkText: "Open Sedo UK (Free)",
+        linkUrl: "https://sedo.com/uk/"
+      },
+      {
+        title: "4. List ev-bot.uk on Sedo using 1-Click Copy",
+        desc: "Go to '2. My 5 Domains', click 'Copy Title' and 'Copy Description' on ev-bot.uk, and paste them into Sedo with a Buy Now price of £149 (or £50 for a quick sale).",
+        linkText: "",
+        linkUrl: ""
+      },
+      {
+        title: "5. Keep the 4 OnlyTok domains on HOLD",
+        desc: "Do not spend money renewing or listing the OnlyTok domains while the TikTok/18+ trademark risk remains unresolved.",
+        linkText: "",
+        linkUrl: ""
+      }
+    ];
+
+    let wizardStep = Number(localStorage.getItem("ds_wizard_step_v1")) || 0;
+    if (wizardStep < 0 || wizardStep > WIZARD_STEPS.length) wizardStep = 0;
+
+    function renderWizard() {
+      const prog = document.getElementById("wizard-progress");
+      const title = document.getElementById("wizard-title");
+      const desc = document.getElementById("wizard-desc");
+      const link = document.getElementById("wizard-link");
+      const doneBtn = document.getElementById("btn-wizard-done");
+      const resetBtn = document.getElementById("btn-wizard-reset");
+
+      if (wizardStep >= WIZARD_STEPS.length) {
+        prog.textContent = "All steps completed";
+        title.textContent = "Great job — all initial steps are complete!";
+        desc.textContent = "Use '3. Offers & Sales Log' whenever an offer arrives, and export a JSON backup anytime.";
+        link.style.display = "none";
+        doneBtn.style.display = "none";
+        resetBtn.style.display = "inline-block";
+        return;
+      }
+
+      const s = WIZARD_STEPS[wizardStep];
+      prog.textContent = "Step " + (wizardStep + 1) + " of " + WIZARD_STEPS.length;
+      title.textContent = s.title;
+      desc.textContent = s.desc;
+      if (s.linkUrl) {
+        link.textContent = s.linkText;
+        link.href = s.linkUrl;
+        link.style.display = "inline-block";
+      } else {
+        link.style.display = "none";
+      }
+      doneBtn.style.display = "inline-block";
+      resetBtn.style.display = wizardStep > 0 ? "inline-block" : "none";
+    }
+
+    document.getElementById("btn-wizard-done").addEventListener("click", () => {
+      wizardStep = Math.min(WIZARD_STEPS.length, wizardStep + 1);
+      try { localStorage.setItem("ds_wizard_step_v1", String(wizardStep)); } catch (e) {}
+      renderWizard();
+    });
+
+    document.getElementById("btn-wizard-reset").addEventListener("click", () => {
+      wizardStep = 0;
+      try { localStorage.setItem("ds_wizard_step_v1", "0"); } catch (e) {}
+      renderWizard();
+    });
+
+    function daysUntilText(expiryStr) {
+      if (!expiryStr || expiryStr.indexOf("UNKNOWN") !== -1) return "UNKNOWN — Check email receipt";
+      const match = expiryStr.match(/(\d{1,2}\s+[A-Za-z]+\s+\d{4})/);
+      if (!match) return expiryStr;
+      const dt = new Date(match[1]);
+      if (isNaN(dt.getTime())) return expiryStr;
+      const days = Math.ceil((dt.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+      if (days < 0) return "EXPIRED (" + Math.abs(days) + " days ago)";
+      if (days <= 30) return "URGENT: " + days + " days left";
+      return days + " days left (safe for now)";
+    }
+
+    function copyText(text, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = orig; }, 1500);
+        }).catch(() => {});
+      }
+    }
 
     function badgeClass(status) {
       if (status === "Legal review needed") return "badge-red";
@@ -751,7 +852,7 @@
         grid.appendChild(makeMeta("Purchase Cost", d.cost));
         grid.appendChild(makeMeta("Registrar", d.registrar));
         grid.appendChild(makeMeta("Expiry Date", d.expiry));
-        grid.appendChild(makeMeta("Renewal Warning", d.renewalWarning));
+        grid.appendChild(makeMeta("Automatic Renewal Countdown", daysUntilText(d.expiry)));
         grid.appendChild(makeMeta("Suggested Prices", "Quick: " + d.quickPrice + " | Normal: " + d.normalPrice + " | Patient: " + d.patientPrice));
         grid.appendChild(makeMeta("Marketplace", d.marketplace));
 
@@ -781,6 +882,25 @@
         grid.appendChild(statusBox);
 
         card.appendChild(grid);
+        if (d.name === "ev-bot.uk") {
+          const copyRow = el("div", "link-row");
+          const btnTitle = el("button", "btn btn-secondary", "Copy Listing Title");
+          btnTitle.style.padding = "6px 10px";
+          btnTitle.style.fontSize = "0.88rem";
+          btnTitle.addEventListener("click", () => copyText("ev-bot.uk — Short UK Domain for Electric Vehicle Robotics, Charging & AI Chatbots", btnTitle));
+          const btnDesc = el("button", "btn btn-secondary", "Copy Listing Description");
+          btnDesc.style.padding = "6px 10px";
+          btnDesc.style.fontSize = "0.88rem";
+          btnDesc.addEventListener("click", () => copyText("Short, memorable .uk domain ideal for UK electric vehicle (EV) automation, autonomous EV charging robots, fleet management software, or an EV customer-support AI chatbot. Clean transfer handled securely via Sedo.", btnDesc));
+          const btnKw = el("button", "btn btn-secondary", "Copy Keywords");
+          btnKw.style.padding = "6px 10px";
+          btnKw.style.fontSize = "0.88rem";
+          btnKw.addEventListener("click", () => copyText("ev, electric vehicle, ev charging, robotics, ai chatbot, uk, automation, fleet", btnKw));
+          copyRow.appendChild(btnTitle);
+          copyRow.appendChild(btnDesc);
+          copyRow.appendChild(btnKw);
+          card.appendChild(copyRow);
+        }
         const notesP = el("p", "small", "Notes: " + d.notes);
         notesP.style.margin = "6px 0 0 0";
         card.appendChild(notesP);
@@ -1101,6 +1221,7 @@
     });
 
     // Init
+    renderWizard();
     renderOverview();
     renderDomains();
     renderEvents();

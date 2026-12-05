@@ -80,6 +80,14 @@ def test_local_server_serves_index():
         assert "Domain-Sales" in body
 
 
+def test_guided_wizard_and_copy_buttons():
+    html = read("index.html")
+    assert "wizard-box" in html
+    assert "btn-wizard-done" in html
+    assert "Copy Listing Title" in html
+    assert "daysUntilText" in html
+
+
 if __name__ == "__main__":
     tests = [
         test_no_unsafe_innerhtml,
@@ -91,6 +99,7 @@ if __name__ == "__main__":
         test_nominet_transfer_separation,
         test_payout_math,
         test_local_server_serves_index,
+        test_guided_wizard_and_copy_buttons,
     ]
     for fn in tests:
         fn()
