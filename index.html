@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A practical workspace for tracking domains, offers and next steps." />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Domain-Sales — Simple Domain Selling &amp; Research</title>
   <style>
     :root {
@@ -252,12 +254,42 @@
     th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
     .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
     footer { max-width: 980px; margin: 0 auto 32px; padding: 0 14px; font-size: 0.88rem; color: var(--muted); text-align: center; }
+    /* A calmer workspace, with clear keyboard focus and comfortable mobile spacing. */
+    :root { --bg: #09111f; --surface: #111d2e; --card: #132033; --card-inner: #0c1829; --border: #293b50; --primary: #426fe8; --primary-hover: #335bd0; --radius: 16px; }
+    body { background: #09111f; font-size: 16px; }
+    header { background: linear-gradient(120deg, #101e31, #152a43); padding: 34px 16px 30px; }
+    header .wrap, nav .wrap, main, footer { max-width: 1120px; }
+    header h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -.04em; line-height: 1.15; }
+    header p { margin-top: 8px; }
+    .eyebrow { display: block; color: #82a9ff; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px; }
+    nav .wrap { padding: 10px 14px; }
+    .tab-btn { background: transparent; border-color: transparent; border-radius: 9px; }
+    .tab-btn.active { box-shadow: none; }
+    main { padding-top: 28px; }
+    .stat-card, .card { box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+    .stat-label { text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; font-weight: 700; }
+    .next-box { background: linear-gradient(120deg, #192d50, #14243c); }
+    :focus-visible { outline: 3px solid #a7c2ff; outline-offset: 3px; }
+    .skip-link { position: absolute; top: -100px; left: 12px; z-index: 100; background: white; color: #101827; padding: 10px; }
+    .skip-link:focus { top: 12px; }
+    .workspace-note { color: #b8c9dd; font-size: .87rem; margin: 0 0 20px; }
+    @media (max-width: 600px) {
+      header { padding: 26px 16px; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .stat-card { padding: 14px; }
+      .stat-value { font-size: 1.45rem; }
+      .card, .next-box { padding: 16px; }
+      .link-row .btn { text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header>
     <div class="wrap">
-      <h1>Domain-Sales — My Domain Manager</h1>
+      <span class="eyebrow">Domain-Sales / Workspace</span>
+      <h1>My domain manager</h1>
       <p>Budget: £0 &bull; Real data only &bull; Version 2.0 (Updated 5 December 2026)</p>
     </div>
   </header>
@@ -272,7 +304,9 @@
     </div>
   </nav>
 
-  <main>
+  <main id="main-content">
+    <p class="workspace-note">Your workspace is stored in this browser only. It does not sync between devices; export a backup to keep a copy.</p>
+    <div id="storage-warning" class="notice notice-warn" role="alert" hidden>Browser storage is unavailable. Changes may be lost when you close this page; export a backup before leaving.</div>
     <!-- TAB 1: HOME / OVERVIEW -->
     <section id="overview" class="panel active">
       <div class="grid-4">
@@ -783,7 +817,7 @@
     }
 
     function saveJson(key, value) {
-      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { document.getElementById("storage-warning").hidden = false; }
     }
 
     let domains = loadJson("ds_domains_v2", DEFAULT_DOMAINS);
@@ -828,7 +862,8 @@
       }
     ];
 
-    let wizardStep = Number(localStorage.getItem("ds_wizard_step_v1")) || 0;
+    let wizardStep = 0;
+    try { wizardStep = Number(localStorage.getItem("ds_wizard_step_v1")) || 0; } catch (e) { document.getElementById("storage-warning").hidden = false; }
     if (wizardStep < 0 || wizardStep > WIZARD_STEPS.length) wizardStep = 0;
 
     function renderWizard() {
@@ -1297,7 +1332,7 @@
         rating: document.getElementById("wl-rating").value,
         comps: document.getElementById("wl-comps").value.trim() || "UNKNOWN",
         tm: document.getElementById("wl-tm").value.trim() || "UNVERIFIED",
-        date: "2026-12-04"
+        date: new Date().toISOString().slice(0, 10)
       });
       saveJson("ds_watchlist_v1", watchlist);
       document.getElementById("wl-domain").value = "";
