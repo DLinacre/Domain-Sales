@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domain-Sales — Simple Domain Selling &amp; Research</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1b2430;
+      --muted: #526071;
+      --border: #d8e0e8;
+      --primary: #145da0;
+      --primary-hover: #0e467a;
+      --green-bg: #e7f6ec;
+      --green-text: #136535;
+      --amber-bg: #fff6e0;
+      --amber-text: #8a5300;
+      --red-bg: #fdecec;
+      --red-text: #9b1c1c;
+      --blue-bg: #e8f1fb;
+      --blue-text: #145da0;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 16px;
+    }
+    header .wrap { max-width: 960px; margin: 0 auto; }
+    header h1 { margin: 0 0 4px 0; font-size: 1.4rem; }
+    header p { margin: 0; font-size: 0.95rem; opacity: 0.92; }
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 18px 14px 48px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .stat-label { font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+    .stat-value { font-size: 1.75rem; font-weight: 700; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2, .card h3 { margin-top: 0; margin-bottom: 10px; }
+    .next-box {
+      background: var(--blue-bg);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .next-box h2 { margin: 0 0 8px 0; color: var(--primary); font-size: 1.2rem; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .badge-red { background: var(--red-bg); color: var(--red-text); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+    .badge-green { background: var(--green-bg); color: var(--green-text); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue-text); }
+    .notice {
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .notice-warn { background: var(--amber-bg); color: var(--amber-text); border: 1px solid #f0d08a; }
+    .notice-red { background: var(--red-bg); color: var(--red-text); border: 1px solid #f5bcbc; }
+    .notice-green { background: var(--green-bg); color: var(--green-text); border: 1px solid #b6e3c6; }
+    .domain-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .domain-name { font-size: 1.25rem; font-weight: 700; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    .meta-item { background: var(--bg); padding: 10px; border-radius: 8px; }
+    .meta-item .meta-label { display: block; font-size: 0.82rem; color: var(--muted); }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.95rem; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover { background: var(--blue-bg); }
+    .btn-danger {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid #f5bcbc;
+    }
+    .result-box {
+      background: var(--green-bg);
+      border: 2px solid #136535;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(19, 101, 53, 0.15);
+    }
+    .result-row.total {
+      border-bottom: none;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--green-text);
+      padding-top: 10px;
+    }
+    .link-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .small { font-size: 0.88rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    .table-wrap { overflow-x: auto; }
+    footer { max-width: 960px; margin: 0 auto 30px; padding: 0 14px; font-size: 0.88rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Domain-Sales — My Domain Manager</h1>
+      <p>Budget: £0 &bull; Real data only &bull; Last researched: 4 December 2026</p>
+    </div>
+  </header>
+
+  <nav aria-label="Main sections">
+    <div class="wrap">
+      <button class="tab-btn active" data-tab="overview">1. Home</button>
+      <button class="tab-btn" data-tab="domains">2. My 5 Domains</button>
+      <button class="tab-btn" data-tab="sales">3. Offers &amp; Sales Log</button>
+      <button class="tab-btn" data-tab="payout">4. Payout Calculator</button>
+      <button class="tab-btn" data-tab="research">5. Flip Research Centre</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- TAB 1: HOME / OVERVIEW -->
+    <section id="overview" class="panel active">
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="stat-label">Domains I Own</div>
+          <div class="stat-value" id="stat-owned">5</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Listed For Sale</div>
+          <div class="stat-value" id="stat-listed">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Offers Recorded</div>
+          <div class="stat-value" id="stat-offers">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Money Actually Received</div>
+          <div class="stat-value" id="stat-received">£0.00</div>
+        </div>
+      </div>
+
+      <div class="next-box">
+        <h2>What To Do Next (One Simple Step)</h2>
+        <p style="margin: 0 0 10px 0;">
+          <strong>Find out who holds <code>ev-bot.uk</code> and when it expires.</strong>
+        </p>
+        <ol style="margin: 0 0 12px 18px; padding: 0;">
+          <li>Open your email inbox and search for <strong>ev-bot.uk</strong>.</li>
+          <li>Note the <strong>company name</strong> (registrar) and the <strong>expiry date</strong>.</li>
+          <li>Next, we will do a quick free UK IPO trademark check before listing <code>ev-bot.uk</code> on Sedo (£0 upfront).</li>
+        </ol>
+        <button class="btn" id="btn-go-domains">View My 5 Domains</button>
+      </div>
+
+      <div class="card">
+        <h2>Backup &amp; Restore Your Local Data (JSON)</h2>
+        <p class="small">
+          Your domain statuses, offers/sales log, and watchlist are saved only on this device. Export a JSON backup anytime so you never lose your notes.
+        </p>
+        <div class="link-row">
+          <button class="btn" id="btn-export-json">Export Backup (JSON)</button>
+          <label class="btn btn-secondary" style="margin:0; display:inline-block;">
+            Import Backup (JSON)
+            <input type="file" id="input-import-json" accept="application/json,.json" style="display:none;" />
+          </label>
+        </div>
+        <div id="backup-msg" class="small" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Important Safety Reminders</h2>
+        <ul style="margin: 0 0 0 18px; padding: 0;">
+          <li><strong>£0 upfront rule:</strong> Never pay to list, advertise, or renew a domain unless you explicitly decide to.</li>
+          <li><strong>No bank details here:</strong> This app never asks for or stores bank account numbers, sort codes, or passwords.</li>
+          <li><strong>OnlyTok warning:</strong> <code>onlytok.uk</code> currently shows a live website referencing TikTok and 18+ content. All four OnlyTok domains remain on <strong>HOLD</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 2: MY 5 DOMAINS -->
+    <section id="domains" class="panel">
+      <div class="card">
+        <h2>My Five Authorised Domains</h2>
+        <p class="small">
+          Verified facts, estimates, and UNKNOWN fields are clearly marked. Status changes are saved only on your device.
+        </p>
+      </div>
+      <div id="domain-list"></div>
+    </section>
+
+    <!-- TAB 3: OFFERS, NEGOTIATIONS, SALES & PAYMENTS -->
+    <section id="sales" class="panel">
+      <div class="card">
+        <h2>Record an Offer, Negotiation, Sale or Payment</h2>
+        <p class="small">
+          Record real events only. <strong>Never</strong> enter bank account numbers, sort codes, or passwords.
+        </p>
+        <div class="form-grid">
+          <div>
+            <label for="ev-domain">Domain</label>
+            <select id="ev-domain">
+              <option value="ev-bot.uk">ev-bot.uk</option>
+              <option value="onlytok.uk">onlytok.uk</option>
+              <option value="onlytok.co.uk">onlytok.co.uk</option>
+              <option value="onlytok.info">onlytok.info</option>
+              <option value="onlytok.store">onlytok.store</option>
+            </select>
+          </div>
+          <div>
+            <label for="ev-type">Event Type</label>
+            <select id="ev-type">
+              <option value="Offer received">Offer received</option>
+              <option value="Negotiation">Negotiation / Counter-offer</option>
+              <option value="Sale agreed">Sale agreed (Pending transfer)</option>
+              <option value="Payment received">Payment actually received</option>
+            </select>
+          </div>
+          <div>
+            <label for="ev-amount">Amount (£ GBP)</label>
+            <input type="number" id="ev-amount" min="0" step="0.01" placeholder="e.g. 149" />
+          </div>
+          <div>
+            <label for="ev-market">Marketplace</label>
+            <input type="text" id="ev-market" placeholder="e.g. Sedo, Afternic" />
+          </div>
+          <div>
+            <label for="ev-date">Date</label>
+            <input type="date" id="ev-date" value="2026-12-04" />
+          </div>
+          <div>
+            <label for="ev-notes">Notes (No private bank details)</label>
+            <input type="text" id="ev-notes" placeholder="e.g. Buyer offered £100 via Sedo" />
+          </div>
+        </div>
+        <button class="btn" id="btn-add-event">Save Record</button>
+      </div>
+
+      <div class="card">
+        <h2>Recorded Activity</h2>
+        <div id="events-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PAYOUT CALCULATOR -->
+    <section id="payout" class="panel">
+      <div class="card">
+        <h2>UK Seller Payout Calculator (£0 Upfront)</h2>
+        <p class="small">
+          Calculate how much money you actually receive in GBP after marketplace fees. All figures are estimates for guidance only.
+        </p>
+
+        <div class="form-grid">
+          <div>
+            <label for="calc-price">Sale Price (£ GBP)</label>
+            <input type="number" id="calc-price" value="149" min="20" step="1" />
+          </div>
+          <div>
+            <label for="calc-market">Marketplace &amp; Rate</label>
+            <select id="calc-market">
+              <option value="sedo10">Sedo — Buy Now + Parked (10%, £0 min)</option>
+              <option value="sedo15">Sedo — Make Offer / Unparked (15%, £0 min)</option>
+              <option value="sedo20">Sedo — SedoMLS Partner (20%, £0 min)</option>
+              <option value="afternic15">Afternic — Basic + Qualifying GoDaddy NS (15%, ~£12 min)</option>
+              <option value="afternic20">Afternic — Boost + Qualifying GoDaddy NS (20%, ~£12 min)</option>
+              <option value="afternic25">Afternic — Basic + Other NS (25%, ~£12 min)</option>
+              <option value="afternic30">Afternic — Boost + Other NS (30%, ~£12 min)</option>
+              <option value="domainlore">DomainLore Spotlight (0% under £100, 5% on £100+)</option>
+            </select>
+          </div>
+          <div>
+            <label for="calc-payfee">Payment Fee Paid By Me (£)</label>
+            <input type="number" id="calc-payfee" value="0" min="0" step="0.5" />
+          </div>
+          <div>
+            <label for="calc-transfer">Transfer Cost Paid By Me (£)</label>
+            <input type="number" id="calc-transfer" value="0" min="0" step="1" />
+          </div>
+        </div>
+
+        <div class="notice notice-green">
+          <strong>Nominet Transfer Distinction (UK <code>.uk</code> / <code>.co.uk</code>):</strong><br>
+          1. <strong>Registrar Transfer</strong> (IPS tag change; switching to TAC on 9 Feb 2027) moves the domain between companies — <strong>£0</strong> at Fasthosts.<br>
+          2. <strong>Registrant Ownership Transfer</strong> legally changes the owner via Nominet Online Services — <strong>£10 + VAT (£12)</strong>, and you can select the <strong>buyer</strong> to pay this fee.
+        </div>
+
+        <div class="result-box" id="payout-result"></div>
+      </div>
+
+      <div class="card">
+        <h2>Best Ways For a UK Seller To Get Paid (Official Sources, Dec 2026)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Marketplace</th>
+                <th>UK Bank Transfer</th>
+                <th>PayPal</th>
+                <th>Verification Needed</th>
+                <th>Min Payout / Price</th>
+                <th>When Paid</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sedo</strong> (Recommended)</td>
+                <td>Yes (direct via Adyen)</td>
+                <td>No (for marketplace / SedoMLS sales)</td>
+                <td>Yes (free KYC via Adyen after 1st sale)</td>
+                <td>£20 min price (Cat I)</td>
+                <td>Next working day after transfer &amp; KYC</td>
+              </tr>
+              <tr>
+                <td><strong>Afternic</strong></td>
+                <td>eCheck ($5) / Wire ($20–$26)</td>
+                <td>Yes ($0 fee)</td>
+                <td>Yes (IRS Form W-8 via Tipalti)</td>
+                <td>$25 (~£20)</td>
+                <td>0–20 days after delivery</td>
+              </tr>
+              <tr>
+                <td><strong>DomainLore.uk</strong></td>
+                <td>Yes (direct from buyer)</td>
+                <td>Optional</td>
+                <td>Account registration</td>
+                <td>£50 min bid</td>
+                <td>Direct before transfer (Spotlight only for £0 upfront)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small" style="margin-top: 10px;">
+          Security rule: Enter your bank or PayPal details <strong>only</strong> on the official marketplace website. Never share passwords, security codes, or bank numbers here or in GitHub.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 5: DOMAIN FLIPPING RESEARCH CENTRE -->
+    <section id="research" class="panel">
+      <div class="notice notice-warn">
+        <strong>Future Buying Rules (Strict):</strong> Never buy a domain automatically. Never use money needed for food or bills. Never treat an estimated resale price as guaranteed cash. Always check renewal cost and trademark risk first.
+      </div>
+
+      <!-- A: Domain Idea Generator -->
+      <div class="card">
+        <h2>A. Domain Idea Generator (Manual Free Checks)</h2>
+        <p class="small">
+          Generates brainstorming ideas only (no live availability API). Every idea is marked <strong>UNVERIFIED</strong> until you check it using the free official links below.
+        </p>
+        <div class="form-grid">
+          <div>
+            <label for="disc-niche">Industry / Trend</label>
+            <select id="disc-niche">
+              <option value="ai">AI &amp; Automation</option>
+              <option value="ev">Electric Vehicles (EV)</option>
+              <option value="green">Green Energy &amp; Solar</option>
+              <option value="uklocal">UK Local Services</option>
+              <option value="custom">My Own Keyword</option>
+            </select>
+          </div>
+          <div>
+            <label for="disc-keyword">Keyword (Optional)</label>
+            <input type="text" id="disc-keyword" placeholder="e.g. solar, heatpump, fleet" />
+          </div>
+          <div>
+            <label for="disc-ext">Extension</label>
+            <select id="disc-ext">
+              <option value=".co.uk">.co.uk</option>
+              <option value=".uk">.uk</option>
+              <option value=".com">.com</option>
+              <option value=".ai">.ai (high renewal!)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" id="btn-generate">Generate Ideas (Free)</button>
+        <div id="discovery-results" style="margin-top: 14px;"></div>
+      </div>
+
+      <!-- B: Flip Profit Calculator -->
+      <div class="card">
+        <h2>B. Flip Profit Calculator (Estimates Only)</h2>
+        <div class="form-grid">
+          <div>
+            <label for="flip-buy">Purchase Price (£)</label>
+            <input type="number" id="flip-buy" value="10" min="0" step="1" />
+          </div>
+          <div>
+            <label for="flip-sell">Expected Selling Price (£)</label>
+            <input type="number" id="flip-sell" value="100" min="0" step="1" />
+          </div>
+          <div>
+            <label for="flip-renew">1-Year Renewal Cost (£)</label>
+            <input type="number" id="flip-renew" value="12" min="0" step="1" />
+          </div>
+          <div>
+            <label for="flip-comm">Marketplace Commission (%)</label>
+            <input type="number" id="flip-comm" value="10" min="0" max="50" step="1" />
+          </div>
+          <div>
+            <label for="flip-transfer">Transfer / Other Costs (£)</label>
+            <input type="number" id="flip-transfer" value="0" min="0" step="1" />
+          </div>
+        </div>
+        <div class="result-box" id="flip-result"></div>
+        <p class="small" style="margin-top: 8px;">
+          <strong>Honest notice:</strong> These numbers are estimates only. Most domains do not sell quickly, and a sale is never guaranteed.
+        </p>
+      </div>
+
+      <!-- C: Watchlist -->
+      <div class="card">
+        <h2>C. My Research Watchlist (No Purchase Required)</h2>
+        <p class="small">Save domain ideas to research later. Saved only on your device.</p>
+
+        <div class="form-grid">
+          <div>
+            <label for="wl-domain">Domain Name</label>
+            <input type="text" id="wl-domain" placeholder="example.co.uk" />
+          </div>
+          <div>
+            <label for="wl-avail">Availability Status</label>
+            <select id="wl-avail">
+              <option value="UNVERIFIED">UNVERIFIED</option>
+              <option value="Available (Checked)">Available (Checked)</option>
+              <option value="Taken (Checked)">Taken (Checked)</option>
+            </select>
+          </div>
+          <div>
+            <label for="wl-reg">Reg Price (£)</label>
+            <input type="number" id="wl-reg" placeholder="e.g. 10" min="0" step="1" />
+          </div>
+          <div>
+            <label for="wl-ren">Renewal Price (£/yr)</label>
+            <input type="number" id="wl-ren" placeholder="e.g. 12" min="0" step="1" />
+          </div>
+          <div>
+            <label for="wl-est">Est. Sale Price (£)</label>
+            <input type="number" id="wl-est" placeholder="e.g. 100" min="0" step="1" />
+          </div>
+          <div>
+            <label for="wl-rating">Opportunity Rating</label>
+            <select id="wl-rating">
+              <option value="POSSIBLE OPPORTUNITY">POSSIBLE OPPORTUNITY</option>
+              <option value="STRONG POTENTIAL">STRONG POTENTIAL</option>
+              <option value="WEAK OPPORTUNITY">WEAK OPPORTUNITY</option>
+              <option value="AVOID — LEGAL OR FINANCIAL RISK">AVOID — LEGAL OR FINANCIAL RISK</option>
+            </select>
+          </div>
+          <div>
+            <label for="wl-comps">Comparable Completed Sales</label>
+            <input type="text" id="wl-comps" placeholder="e.g. None found / UNKNOWN" />
+          </div>
+          <div>
+            <label for="wl-tm">Trademark Concerns</label>
+            <input type="text" id="wl-tm" placeholder="e.g. UNVERIFIED — check UK IPO" />
+          </div>
+        </div>
+        <button class="btn" id="btn-add-wl">Save To Watchlist</button>
+
+        <div id="watchlist-container" style="margin-top: 16px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Domain-Sales &bull; Repository: github.com/DLinacre/Domain-Sales &bull; Zero-cost local tool &bull; No private financial details stored.
+  </footer>
+
+  <script>
+    const STATUS_OPTIONS = [
+      "Not researched",
+      "Research complete",
+      "Legal review needed",
+      "Ready to list",
+      "Listed",
+      "Offer received",
+      "Sale pending",
+      "Sold",
+      "Transfer completed"
+    ];
+
+    const DEFAULT_DOMAINS = [
+      {
+        name: "ev-bot.uk",
+        cost: "~£17 (1 year)",
+        registrar: "UNKNOWN (check email receipt)",
+        expiry: "UNKNOWN",
+        renewalWarning: "Check expiry date first",
+        status: "Research complete",
+        assessment: "POTENTIAL PROSPECT - LEGAL CHECK NOT COMPLETED",
+        risk: "UNVERIFIED (Check UK IPO first)",
+        quickPrice: "£50 (est.)",
+        normalPrice: "£149 (est.)",
+        patientPrice: "£395 (est.)",
+        marketplace: "Not listed yet (Recommended: Sedo 10% Parked Buy Now)",
+        notes: "Generic UK EV + robotics/chatbot term. Complete free UK IPO trademark check and verify registrar/expiry before listing."
+      },
+      {
+        name: "onlytok.uk",
+        cost: "~£1 (part of ~£4 bundle)",
+        registrar: "Fasthosts (UNVERIFIED)",
+        expiry: "3 Nov 2027 (UNVERIFIED)",
+        renewalWarning: "Safe until Oct 2027 (verify auto-renew)",
+        status: "Legal review needed",
+        assessment: "LEGAL / TRADEMARK REVIEW REQUIRED",
+        risk: "HIGH (HOLD)",
+        quickPrice: "HOLD",
+        normalPrice: "HOLD",
+        patientPrice: "HOLD",
+        marketplace: "Not listed — HOLD due to trademark risk",
+        notes: "VERIFIED 4 Dec 2026: Live website currently shows '@onlytokgirls on TikTok · 18+ Verified Talent Only'. High UDRP/Nominet DRS risk."
+      },
+      {
+        name: "onlytok.co.uk",
+        cost: "~£1 (part of ~£4 bundle)",
+        registrar: "Fasthosts (UNVERIFIED)",
+        expiry: "3 Nov 2027 (UNVERIFIED)",
+        renewalWarning: "Safe until Oct 2027 (verify auto-renew)",
+        status: "Legal review needed",
+        assessment: "LEGAL / TRADEMARK REVIEW REQUIRED",
+        risk: "HIGH (HOLD)",
+        quickPrice: "HOLD",
+        normalPrice: "HOLD",
+        patientPrice: "HOLD",
+        marketplace: "Not listed — HOLD due to trademark risk",
+        notes: "OnlyFans + TikTok mashup trademark risk. Keep on HOLD; do not spend money renewing."
+      },
+      {
+        name: "onlytok.info",
+        cost: "~£1 (part of ~£4 bundle)",
+        registrar: "Fasthosts (UNVERIFIED)",
+        expiry: "3 Nov 2027 (UNVERIFIED)",
+        renewalWarning: "Safe until Oct 2027 (verify auto-renew)",
+        status: "Legal review needed",
+        assessment: "LEGAL / TRADEMARK REVIEW REQUIRED",
+        risk: "HIGH (HOLD)",
+        quickPrice: "HOLD",
+        normalPrice: "HOLD",
+        patientPrice: "HOLD",
+        marketplace: "Not listed — HOLD due to trademark risk",
+        notes: "Weak .info extension + high TikTok/OnlyFans trademark risk. Keep on HOLD."
+      },
+      {
+        name: "onlytok.store",
+        cost: "~£1 (part of ~£4 bundle)",
+        registrar: "Fasthosts (UNVERIFIED)",
+        expiry: "3 Nov 2027 (UNVERIFIED)",
+        renewalWarning: "Safe until Oct 2027 (verify auto-renew)",
+        status: "Legal review needed",
+        assessment: "LEGAL / TRADEMARK REVIEW REQUIRED",
+        risk: "HIGH (HOLD)",
+        quickPrice: "HOLD",
+        normalPrice: "HOLD",
+        patientPrice: "HOLD",
+        marketplace: "Not listed — HOLD due to trademark risk",
+        notes: "High renewal cost for .store + high TikTok/OnlyFans trademark risk. Keep on HOLD."
+      }
+    ];
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+    }
+
+    let domains = loadJson("ds_domains_v2", DEFAULT_DOMAINS);
+    if (domains.length !== 5) domains = DEFAULT_DOMAINS;
+    let events = loadJson("ds_events_v1", []);
+    let watchlist = loadJson("ds_watchlist_v1", []);
+
+    function switchTab(id) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === id));
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById("btn-go-domains").addEventListener("click", () => switchTab("domains"));
+
+    function badgeClass(status) {
+      if (status === "Legal review needed") return "badge-red";
+      if (status === "Ready to list" || status === "Research complete") return "badge-blue";
+      if (status === "Listed" || status === "Offer received" || status === "Sale pending") return "badge-amber";
+      if (status === "Sold" || status === "Transfer completed") return "badge-green";
+      return "badge-blue";
+    }
+
+    function renderOverview() {
+      const listed = domains.filter(d => ["Listed", "Offer received", "Sale pending"].includes(d.status)).length;
+      const offerCount = events.filter(ev => ev.type === "Offer received").length;
+      const received = events
+        .filter(ev => ev.type === "Payment received")
+        .reduce((sum, ev) => sum + (Number(ev.amount) || 0), 0);
+
+      document.getElementById("stat-owned").textContent = String(domains.length);
+      document.getElementById("stat-listed").textContent = String(listed);
+      document.getElementById("stat-offers").textContent = String(offerCount);
+      document.getElementById("stat-received").textContent = "£" + received.toFixed(2);
+    }
+
+    function makeMeta(labelText, valueText) {
+      const box = el("div", "meta-item");
+      box.appendChild(el("span", "meta-label", labelText));
+      box.appendChild(document.createTextNode(valueText));
+      return box;
+    }
+
+    function renderDomains() {
+      const container = document.getElementById("domain-list");
+      container.replaceChildren();
+
+      domains.forEach((d, idx) => {
+        const card = el("div", "card");
+        const hdr = el("div", "domain-header");
+        hdr.appendChild(el("div", "domain-name", d.name));
+        hdr.appendChild(el("span", "badge " + badgeClass(d.status), d.status));
+        card.appendChild(hdr);
+
+        const sub = el("div", "small", "Assessment: " + d.assessment + " | Trademark Risk: " + d.risk);
+        sub.style.marginBottom = "8px";
+        card.appendChild(sub);
+
+        const grid = el("div", "meta-grid");
+        grid.appendChild(makeMeta("Purchase Cost", d.cost));
+        grid.appendChild(makeMeta("Registrar", d.registrar));
+        grid.appendChild(makeMeta("Expiry Date", d.expiry));
+        grid.appendChild(makeMeta("Renewal Warning", d.renewalWarning));
+        grid.appendChild(makeMeta("Suggested Prices", "Quick: " + d.quickPrice + " | Normal: " + d.normalPrice + " | Patient: " + d.patientPrice));
+        grid.appendChild(makeMeta("Marketplace", d.marketplace));
+
+        const domainOffers = events.filter(ev => ev.domain === d.name && ev.type === "Offer received").length;
+        const domainPaid = events
+          .filter(ev => ev.domain === d.name && ev.type === "Payment received")
+          .reduce((s, ev) => s + (Number(ev.amount) || 0), 0);
+        grid.appendChild(makeMeta("Offers / Received", "Offers: " + domainOffers + " | Received: £" + domainPaid.toFixed(2)));
+
+        const statusBox = el("div", "meta-item");
+        statusBox.appendChild(el("span", "meta-label", "Update Status"));
+        const sel = document.createElement("select");
+        STATUS_OPTIONS.forEach(s => {
+          const opt = document.createElement("option");
+          opt.value = s;
+          opt.textContent = s;
+          if (s === d.status) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.addEventListener("change", () => {
+          domains[idx].status = sel.value;
+          saveJson("ds_domains_v2", domains);
+          renderDomains();
+          renderOverview();
+        });
+        statusBox.appendChild(sel);
+        grid.appendChild(statusBox);
+
+        card.appendChild(grid);
+        const notesP = el("p", "small", "Notes: " + d.notes);
+        notesP.style.margin = "6px 0 0 0";
+        card.appendChild(notesP);
+        container.appendChild(card);
+      });
+    }
+
+    // Offers, Negotiations, Sales & Payments Log (Safe DOM construction)
+    function renderEvents() {
+      const container = document.getElementById("events-list");
+      container.replaceChildren();
+
+      if (events.length === 0) {
+        container.appendChild(el("div", "notice notice-green", "No offers, negotiations, sales, or payments recorded yet."));
+        return;
+      }
+
+      events.forEach((ev, idx) => {
+        const box = el("div", "meta-item");
+        box.style.marginBottom = "10px";
+
+        const top = el("div", "domain-header");
+        top.style.marginBottom = "4px";
+        top.appendChild(el("strong", "", ev.domain + " — " + ev.type));
+        const bCls = ev.type === "Payment received" ? "badge-green" : ev.type === "Sale agreed" ? "badge-amber" : "badge-blue";
+        top.appendChild(el("span", "badge " + bCls, "£" + (Number(ev.amount) || 0).toFixed(2)));
+        box.appendChild(top);
+
+        box.appendChild(el("div", "small", "Date: " + ev.date + " | Marketplace: " + (ev.market || "UNKNOWN")));
+        if (ev.notes) {
+          box.appendChild(el("div", "small", "Notes: " + ev.notes));
+        }
+
+        const btnWrap = el("div");
+        btnWrap.style.marginTop = "8px";
+        const delBtn = el("button", "btn btn-danger", "Remove");
+        delBtn.style.padding = "5px 10px";
+        delBtn.style.fontSize = "0.85rem";
+        delBtn.addEventListener("click", () => {
+          events.splice(idx, 1);
+          saveJson("ds_events_v1", events);
+          renderEvents();
+          renderDomains();
+          renderOverview();
+        });
+        btnWrap.appendChild(delBtn);
+        box.appendChild(btnWrap);
+        container.appendChild(box);
+      });
+    }
+
+    document.getElementById("btn-add-event").addEventListener("click", () => {
+      const domain = document.getElementById("ev-domain").value;
+      const type = document.getElementById("ev-type").value;
+      const amount = Math.max(0, Number(document.getElementById("ev-amount").value) || 0);
+      const market = document.getElementById("ev-market").value.trim() || "UNKNOWN";
+      const date = document.getElementById("ev-date").value || "2026-12-04";
+      const notes = document.getElementById("ev-notes").value.trim();
+
+      events.unshift({ domain, type, amount, market, date, notes });
+      saveJson("ds_events_v1", events);
+
+      document.getElementById("ev-amount").value = "";
+      document.getElementById("ev-notes").value = "";
+      renderEvents();
+      renderDomains();
+      renderOverview();
+    });
+
+    // Payout Calculator (Corrected Afternic 15% / 20% / 25% / 30% + Sedo + DomainLore)
+    function makeResultRow(leftText, rightText, isTotal) {
+      const row = el("div", isTotal ? "result-row total" : "result-row");
+      row.appendChild(el("span", "", leftText));
+      row.appendChild(el(isTotal ? "span" : "strong", "", rightText));
+      return row;
+    }
+
+    function updatePayout() {
+      const price = Math.max(0, Number(document.getElementById("calc-price").value) || 0);
+      const market = document.getElementById("calc-market").value;
+      const payFee = Math.max(0, Number(document.getElementById("calc-payfee").value) || 0);
+      const transfer = Math.max(0, Number(document.getElementById("calc-transfer").value) || 0);
+
+      let comm = 0;
+      let label = "";
+      if (market === "sedo10") { comm = price * 0.10; label = "Sedo 10% (Parked Buy Now)"; }
+      else if (market === "sedo15") { comm = price * 0.15; label = "Sedo 15% (Make Offer / Unparked)"; }
+      else if (market === "sedo20") { comm = price * 0.20; label = "Sedo 20% (SedoMLS Partner)"; }
+      else if (market === "afternic15") { comm = Math.max(price * 0.15, 12); label = "Afternic 15% (Qualifying GoDaddy NS, ~£12 min)"; }
+      else if (market === "afternic20") { comm = Math.max(price * 0.20, 12); label = "Afternic 20% (GoDaddy NS + 5% Boost, ~£12 min)"; }
+      else if (market === "afternic25") { comm = Math.max(price * 0.25, 12); label = "Afternic 25% (Other NS, ~£12 min)"; }
+      else if (market === "afternic30") { comm = Math.max(price * 0.30, 12); label = "Afternic 30% (Other NS + 5% Boost, ~£12 min)"; }
+      else if (market === "domainlore") { comm = price < 100 ? 0 : price * 0.05; label = "DomainLore Spotlight (0% <£100, 5% £100+)"; }
+
+      const net = price - comm - payFee - transfer;
+      const box = document.getElementById("payout-result");
+      box.replaceChildren();
+      box.appendChild(makeResultRow("Sale Price", "£" + price.toFixed(2), false));
+      box.appendChild(makeResultRow("Minus Commission (" + label + ")", "-£" + comm.toFixed(2), false));
+      box.appendChild(makeResultRow("Minus Payment Fees", "-£" + payFee.toFixed(2), false));
+      box.appendChild(makeResultRow("Minus Transfer Costs Paid By Me", "-£" + transfer.toFixed(2), false));
+      box.appendChild(makeResultRow("Actual Money You Receive (Est.)", "£" + net.toFixed(2), true));
+    }
+
+    ["calc-price", "calc-market", "calc-payfee", "calc-transfer"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updatePayout);
+      document.getElementById(id).addEventListener("change", updatePayout);
+    });
+
+    // Domain Idea Generator (Safe DOM construction)
+    const NICHE_WORDS = {
+      ai: ["agent", "assist", "flow", "desk", "helper", "auto"],
+      ev: ["charge", "fleet", "volt", "plug", "drive", "grid"],
+      green: ["solar", "heat", "eco", "watt", "panel", "power"],
+      uklocal: ["quote", "repair", "clean", "trades", "local", "check"],
+      custom: ["hub", "uk", "pro", "direct", "now", "lab"]
+    };
+
+    function makeExternalLink(text, href) {
+      const a = el("a", "btn btn-secondary", text);
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.style.padding = "6px 10px";
+      a.style.fontSize = "0.88rem";
+      return a;
+    }
+
+    document.getElementById("btn-generate").addEventListener("click", () => {
+      const niche = document.getElementById("disc-niche").value;
+      const kw = (document.getElementById("disc-keyword").value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const ext = document.getElementById("disc-ext").value;
+      const base = kw || (niche === "ai" ? "ai" : niche === "ev" ? "ev" : niche === "green" ? "green" : niche === "uklocal" ? "uk" : "smart");
+      const suffixes = NICHE_WORDS[niche] || NICHE_WORDS.custom;
+      const candidates = suffixes.map(s => base + s + ext);
+
+      const out = document.getElementById("discovery-results");
+      out.replaceChildren();
+
+      candidates.forEach(dom => {
+        const cleanRoot = dom.split(".")[0];
+        const box = el("div", "meta-item");
+        box.style.marginBottom = "10px";
+
+        const top = el("div", "domain-header");
+        top.style.marginBottom = "4px";
+        top.appendChild(el("strong", "", dom));
+        top.appendChild(el("span", "badge badge-amber", "Availability: UNVERIFIED"));
+        box.appendChild(top);
+
+        const links = el("div", "link-row");
+        links.appendChild(makeExternalLink("Check Nominet (.uk)", "https://www.nominet.uk/lookup/?domain=" + encodeURIComponent(dom)));
+        links.appendChild(makeExternalLink("Check Fasthosts", "https://www.fasthosts.co.uk/domain-names/domain-search?domain=" + encodeURIComponent(dom)));
+        links.appendChild(makeExternalLink("Check UK IPO Trademarks", "https://trademarks.ipo.gov.uk/ipo-tmtext"));
+        links.appendChild(makeExternalLink("Check NameBio Sales", "https://namebio.com/?s=" + encodeURIComponent(cleanRoot)));
+
+        const addBtn = el("button", "btn", "+ Watchlist");
+        addBtn.style.padding = "6px 10px";
+        addBtn.style.fontSize = "0.88rem";
+        addBtn.addEventListener("click", () => {
+          const inp = document.getElementById("wl-domain");
+          inp.value = dom;
+          inp.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        links.appendChild(addBtn);
+
+        box.appendChild(links);
+        out.appendChild(box);
+      });
+    });
+
+    // Flip Profit Calculator
+    function updateFlip() {
+      const buy = Math.max(0, Number(document.getElementById("flip-buy").value) || 0);
+      const sell = Math.max(0, Number(document.getElementById("flip-sell").value) || 0);
+      const renew = Math.max(0, Number(document.getElementById("flip-renew").value) || 0);
+      const commPct = Math.max(0, Number(document.getElementById("flip-comm").value) || 0);
+      const transfer = Math.max(0, Number(document.getElementById("flip-transfer").value) || 0);
+
+      const commAmt = sell * (commPct / 100);
+      const totalCost = buy + renew + transfer;
+      const grossProfit = sell - buy;
+      const netProfit = sell - commAmt - totalCost;
+      const breakEven = commPct < 100 ? totalCost / (1 - commPct / 100) : 0;
+      const roi = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+
+      const box = document.getElementById("flip-result");
+      box.replaceChildren();
+      box.appendChild(makeResultRow("Potential Gross Profit (Sale - Purchase)", "£" + grossProfit.toFixed(2), false));
+      box.appendChild(makeResultRow("Total Costs (Purchase + Renewal + Transfer + " + commPct + "% Fee)", "£" + (totalCost + commAmt).toFixed(2), false));
+      box.appendChild(makeResultRow("Break-Even Selling Price", "£" + breakEven.toFixed(2), false));
+      box.appendChild(makeResultRow("Estimated Return (%)", roi.toFixed(1) + "%", false));
+      box.appendChild(makeResultRow("Potential Net Profit (ESTIMATE ONLY)", "£" + netProfit.toFixed(2), true));
+    }
+
+    ["flip-buy", "flip-sell", "flip-renew", "flip-comm", "flip-transfer"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateFlip);
+    });
+
+    // Watchlist (Safe DOM construction — zero innerHTML)
+    function renderWatchlist() {
+      const container = document.getElementById("watchlist-container");
+      container.replaceChildren();
+
+      if (watchlist.length === 0) {
+        container.appendChild(el("div", "notice notice-green", "Your watchlist is empty. Add a domain idea above to track it without spending any money."));
+        return;
+      }
+
+      watchlist.forEach((item, idx) => {
+        const box = el("div", "meta-item");
+        box.style.marginBottom = "10px";
+
+        const top = el("div", "domain-header");
+        top.style.marginBottom = "4px";
+        top.appendChild(el("strong", "", item.domain));
+        const bCls = item.rating.startsWith("AVOID") ? "badge-red" : item.rating.startsWith("STRONG") ? "badge-green" : "badge-amber";
+        top.appendChild(el("span", "badge " + bCls, item.rating));
+        box.appendChild(top);
+
+        box.appendChild(el("div", "small",
+          "Availability: " + item.avail + " | Reg: " + item.reg + " | Renewal: " + item.ren +
+          " | Est. Sale: " + item.est + " | Date: " + item.date
+        ));
+        box.appendChild(el("div", "small", "Comps: " + item.comps + " | Trademark: " + item.tm));
+
+        const btnWrap = el("div");
+        btnWrap.style.marginTop = "8px";
+        const delBtn = el("button", "btn btn-danger", "Remove");
+        delBtn.style.padding = "5px 10px";
+        delBtn.style.fontSize = "0.85rem";
+        delBtn.addEventListener("click", () => {
+          watchlist.splice(idx, 1);
+          saveJson("ds_watchlist_v1", watchlist);
+          renderWatchlist();
+        });
+        btnWrap.appendChild(delBtn);
+        box.appendChild(btnWrap);
+        container.appendChild(box);
+      });
+    }
+
+    document.getElementById("btn-add-wl").addEventListener("click", () => {
+      const domain = document.getElementById("wl-domain").value.trim().toLowerCase();
+      if (!domain) return;
+      const regVal = document.getElementById("wl-reg").value;
+      const renVal = document.getElementById("wl-ren").value;
+      const estVal = document.getElementById("wl-est").value;
+
+      watchlist.unshift({
+        domain,
+        avail: document.getElementById("wl-avail").value,
+        reg: regVal ? "£" + regVal : "UNKNOWN",
+        ren: renVal ? "£" + renVal + "/yr" : "UNKNOWN",
+        est: estVal ? "£" + estVal + " (est.)" : "UNKNOWN",
+        rating: document.getElementById("wl-rating").value,
+        comps: document.getElementById("wl-comps").value.trim() || "UNKNOWN",
+        tm: document.getElementById("wl-tm").value.trim() || "UNVERIFIED",
+        date: "2026-12-04"
+      });
+      saveJson("ds_watchlist_v1", watchlist);
+      document.getElementById("wl-domain").value = "";
+      renderWatchlist();
+    });
+
+    // JSON Export & Import Backup
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        domains,
+        events,
+        watchlist
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "domain-sales-backup.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      document.getElementById("backup-msg").textContent = "Backup exported (domain-sales-backup.json).";
+    });
+
+    document.getElementById("input-import-json").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result));
+          if (!data || typeof data !== "object") throw new Error("Invalid backup");
+          if (Array.isArray(data.domains) && data.domains.length === 5) {
+            domains = data.domains;
+            saveJson("ds_domains_v2", domains);
+          }
+          if (Array.isArray(data.events)) {
+            events = data.events;
+            saveJson("ds_events_v1", events);
+          }
+          if (Array.isArray(data.watchlist)) {
+            watchlist = data.watchlist;
+            saveJson("ds_watchlist_v1", watchlist);
+          }
+          renderOverview();
+          renderDomains();
+          renderEvents();
+          renderWatchlist();
+          document.getElementById("backup-msg").textContent = "Backup imported successfully.";
+        } catch (err) {
+          document.getElementById("backup-msg").textContent = "Could not import file: invalid JSON backup.";
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    // Init
+    renderOverview();
+    renderDomains();
+    renderEvents();
+    updatePayout();
+    updateFlip();
+    renderWatchlist();
+  </script>
+</body>
+</html>

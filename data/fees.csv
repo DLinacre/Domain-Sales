@@ -1,0 +1,11 @@
+marketplace,listing_type,upfront_fee_gbp,commission_pct,min_commission_gbp,min_price_gbp,uk_payout_method,notes,verified_date
+Sedo,Buy Now (Parked at Sedo),0,10,0,20,Bank transfer (via Adyen),Category I TLDs (.uk/.co.uk/.info/.store) have no minimum fee; PayPal not supported for marketplace sales,2026-12-04
+Sedo,Make Offer / Unparked Buy Now,0,15,0,20,Bank transfer (via Adyen),Category I TLDs have no minimum fee; 15% on Make Offer or unparked Buy Now,2026-12-04
+Sedo,SedoMLS Partner Network,0,20,0,20,Bank transfer (via Adyen),Applies if buyer purchases through a partner registrar,2026-12-04
+Afternic,Basic (Qualifying GoDaddy Aftermarket NS),0,15,12,15,PayPal ($0) / eCheck ($5) / Wire ($20-$26),Requires opting out of 5% Boost and using qualifying GoDaddy aftermarket nameservers; $15 (~£12) minimum commission,2026-12-04
+Afternic,Boost (Qualifying GoDaddy Aftermarket NS),0,20,12,15,PayPal ($0) / eCheck ($5) / Wire ($20-$26),15% base + 5% Boost with qualifying GoDaddy aftermarket nameservers; $15 (~£12) minimum commission,2026-12-04
+Afternic,Basic (Other Nameservers),0,25,12,15,PayPal ($0) / eCheck ($5) / Wire ($20-$26),Requires opting out of 5% Boost; $15 (~£12) minimum commission,2026-12-04
+Afternic,Boost (Other Nameservers),0,30,12,15,PayPal ($0) / eCheck ($5) / Wire ($20-$26),25% base + 5% Boost when not using qualifying GoDaddy aftermarket nameservers; $15 (~£12) minimum commission,2026-12-04
+DomainLore.uk,Spotlight Auction (£50 start no reserve),0,5,0,50,Direct bank transfer,UK .uk/.co.uk only; 0% fee under £100; 5% fee on £100+; requires approval for Spotlight,2026-12-04
+DomainLore.uk,Hidden Gems Auction,5,0,0,50,Direct bank transfer,Requires £5 deposit kept if unsold — NOT recommended under £0 budget,2026-12-04
+Dan.com,Discontinued,0,0,0,0,N/A,Shut down permanently on 27 June 2025; migrated to Afternic,2026-12-04
