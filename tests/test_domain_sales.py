@@ -102,6 +102,13 @@ def test_accessibility_and_ipo_helper():
     assert "4.20" not in csv_text
 
 
+def test_sedo_helper_and_version_stamp():
+    html = read("index.html")
+    assert "sedo-helper-card" in html
+    assert "btn-sedo-domain" in html
+    assert "Version 1.4" in html
+
+
 if __name__ == "__main__":
     tests = [
         test_no_unsafe_innerhtml,
@@ -115,6 +122,7 @@ if __name__ == "__main__":
         test_local_server_serves_index,
         test_guided_wizard_and_copy_buttons,
         test_accessibility_and_ipo_helper,
+        test_sedo_helper_and_version_stamp,
     ]
     for fn in tests:
         fn()

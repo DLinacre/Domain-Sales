@@ -258,7 +258,7 @@
   <header>
     <div class="wrap">
       <h1>Domain-Sales — My Domain Manager</h1>
-      <p>Budget: £0 &bull; Real data only &bull; Last researched: 4 December 2026</p>
+      <p>Budget: £0 &bull; Real data only &bull; Version 1.4 (Updated 5 December 2026)</p>
     </div>
   </header>
 
@@ -329,6 +329,21 @@
           <button class="btn btn-secondary" id="btn-copy-ipo">Copy Notes For Review</button>
         </div>
         <div id="ipo-msg" class="small" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="card" id="sedo-helper-card">
+        <h2>Sedo Free Listing Helper (for ev-bot.uk — £0 Upfront)</h2>
+        <p class="small" style="margin-top:0;">
+          Once you finish the UK IPO check, use these 1-click copy buttons to list <code>ev-bot.uk</code> on Sedo without typing.
+          <strong>Important:</strong> Keep your Cloudflare nameservers unchanged — choose <strong>Buy Now (unparked)</strong> on Sedo (15% commission only if it sells, £0 upfront).
+        </p>
+        <div class="link-row">
+          <a class="btn" target="_blank" rel="noopener noreferrer" href="https://sedo.com/uk/">Open Sedo UK (Free)</a>
+          <button class="btn btn-secondary" id="btn-sedo-domain">Copy: ev-bot.uk</button>
+          <button class="btn btn-secondary" id="btn-sedo-title">Copy Title</button>
+          <button class="btn btn-secondary" id="btn-sedo-desc">Copy Description</button>
+          <button class="btn btn-secondary" id="btn-sedo-price">Copy Price (£149)</button>
+        </div>
       </div>
 
       <div class="card">
@@ -884,6 +899,12 @@
       const note = ipoInput.value.trim() || "No notes entered yet.";
       copyText("UK IPO Trademark Check (ev-bot.uk): " + note, e.currentTarget);
     });
+
+    // Sedo Free Listing Helper (1-Click Copy)
+    document.getElementById("btn-sedo-domain").addEventListener("click", (e) => copyText("ev-bot.uk", e.currentTarget));
+    document.getElementById("btn-sedo-title").addEventListener("click", (e) => copyText("ev-bot.uk — Short UK Domain for Electric Vehicle Robotics, Charging & AI Chatbots", e.currentTarget));
+    document.getElementById("btn-sedo-desc").addEventListener("click", (e) => copyText("Short, memorable .uk domain ideal for UK electric vehicle (EV) automation, autonomous EV charging robots, fleet management software, or an EV customer-support AI chatbot. Clean transfer handled securely via Sedo.", e.currentTarget));
+    document.getElementById("btn-sedo-price").addEventListener("click", (e) => copyText("149", e.currentTarget));
 
     function daysUntilText(expiryStr) {
       if (!expiryStr || expiryStr.indexOf("UNKNOWN") !== -1) return "UNKNOWN — Check email receipt";
