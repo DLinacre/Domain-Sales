@@ -13,7 +13,7 @@
 | `onlytok.co.uk` | Fasthosts *(UNVERIFIED)* | 3 Nov 2027 *(UNVERIFIED)* | No active indexed content found | Same brand/trademark risk. |
 | `onlytok.info` | Fasthosts *(UNVERIFIED)* | 3 Nov 2027 *(UNVERIFIED)* | No active indexed content found | `.info` has very weak resale liquidity. |
 | `onlytok.store` | Fasthosts *(UNVERIFIED)* | 3 Nov 2027 *(UNVERIFIED)* | No active indexed content found | `.store` has niche e-commerce demand, high renewal costs. |
-| `ev-bot.uk` | **Cloudflare, Inc.** *(VERIFIED via Nominet RDAP)* | **28 Jun 2028** *(VERIFIED)* | No active indexed content found | Registered 28 Jun 2026; transfer lock active (`client transfer prohibited`). |
+| `ev-bot.uk` | **Cloudflare, Inc.** *(VERIFIED)* | **28 Jun 2028** *(VERIFIED)* | Active at Cloudflare; renewal **$5.30/yr**; auto-renew ON (29 May 2028) | Cloudflare Registrar locks nameservers to Cloudflare, so list on Sedo as **Buy Now (unparked) = 15% fee, £0 upfront**. |
 
 ---
 
