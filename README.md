@@ -15,7 +15,7 @@ This repository is the permanent record for selling five unwanted domain names f
 | 2 | `onlytok.co.uk` | ~£1 (part of ~£4 bundle) | Fasthosts *(UNVERIFIED)* | 3 Nov 2027 *(UNVERIFIED)* | **LEGAL / TRADEMARK REVIEW REQUIRED** |
 | 3 | `onlytok.info` | ~£1 (part of ~£4 bundle) | Fasthosts *(UNVERIFIED)* | 3 Nov 2027 *(UNVERIFIED)* | **LEGAL / TRADEMARK REVIEW REQUIRED** |
 | 4 | `onlytok.store` | ~£1 (part of ~£4 bundle) | Fasthosts *(UNVERIFIED)* | 3 Nov 2027 *(UNVERIFIED)* | **LEGAL / TRADEMARK REVIEW REQUIRED** |
-| 5 | `ev-bot.uk` | ~£17 (1 year) | UNKNOWN | UNKNOWN | **POTENTIAL PROSPECT - LEGAL CHECK NOT COMPLETED** |
+| 5 | `ev-bot.uk` | ~£17 (2 years) | Cloudflare, Inc. *(VERIFIED)* | 28 Jun 2028 *(VERIFIED)* | **POTENTIAL PROSPECT - LEGAL CHECK NOT COMPLETED** |
 
 ## Quick Launch (Free)
 - **Open locally:** Open `index.html` in any browser (works offline, £0 cost).
