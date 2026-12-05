@@ -17,6 +17,10 @@ This repository is the permanent record for selling five unwanted domain names f
 | 4 | `onlytok.store` | ~£1 (part of ~£4 bundle) | Fasthosts *(UNVERIFIED)* | 3 Nov 2027 *(UNVERIFIED)* | **LEGAL / TRADEMARK REVIEW REQUIRED** |
 | 5 | `ev-bot.uk` | ~£17 (1 year) | UNKNOWN | UNKNOWN | **POTENTIAL PROSPECT - LEGAL CHECK NOT COMPLETED** |
 
+## Quick Launch (Free)
+- **Open locally:** Open `index.html` in any browser (works offline, £0 cost).
+- **1-Click Deploy to Vercel (Free):** [Deploy Domain-Sales on Vercel](https://vercel.com/new/clone?repository-url=https://github.com/DLinacre/Domain-Sales)
+
 ## Project Files
 - [`docs/RESEARCH.md`](docs/RESEARCH.md) — Market research, live status checks, and comparable sales.
 - [`docs/VALUATIONS.md`](docs/VALUATIONS.md) — Pricing scenarios (Quick / Normal / Patient), minimum net proceeds, and bundle vs individual analysis.
