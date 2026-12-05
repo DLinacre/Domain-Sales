@@ -258,7 +258,7 @@
   <header>
     <div class="wrap">
       <h1>Domain-Sales — My Domain Manager</h1>
-      <p>Budget: £0 &bull; Real data only &bull; Version 1.4 (Updated 5 December 2026)</p>
+      <p>Budget: £0 &bull; Real data only &bull; Version 2.0 (Updated 5 December 2026)</p>
     </div>
   </header>
 
@@ -343,6 +343,20 @@
           <button class="btn btn-secondary" id="btn-sedo-title">Copy Title</button>
           <button class="btn btn-secondary" id="btn-sedo-desc">Copy Description</button>
           <button class="btn btn-secondary" id="btn-sedo-price">Copy Price (£149)</button>
+        </div>
+      </div>
+
+      <div class="card" id="official-links-card">
+        <h2>Official Direct Links (Sign-In Required)</h2>
+        <p class="small" style="margin-top:0;">
+          For your security, this app cannot log in to your accounts, change DNS, or list domains automatically. Use these official links directly:
+        </p>
+        <div class="link-row">
+          <a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://dash.cloudflare.com/">Cloudflare Dashboard</a>
+          <a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://trademarks.ipo.gov.uk/ipo-tmtext">UK IPO Trademarks</a>
+          <a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://www.nominet.uk/lookup/">Nominet Lookup</a>
+          <a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://sedo.com/uk/">Sedo UK</a>
+          <a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="https://www.afternic.com/">Afternic</a>
         </div>
       </div>
 
@@ -451,8 +465,8 @@
           <div>
             <label for="calc-market">Marketplace &amp; Rate</label>
             <select id="calc-market">
+              <option value="sedo15" selected>Sedo — Unparked Buy Now / Make Offer (15%, £0 min — Best for Cloudflare)</option>
               <option value="sedo10">Sedo — Buy Now + Parked (10%, £0 min)</option>
-              <option value="sedo15">Sedo — Make Offer / Unparked (15%, £0 min)</option>
               <option value="sedo20">Sedo — SedoMLS Partner (20%, £0 min)</option>
               <option value="afternic15">Afternic — Basic + Qualifying GoDaddy NS (15%, ~£12 min)</option>
               <option value="afternic20">Afternic — Boost + Qualifying GoDaddy NS (20%, ~£12 min)</option>
@@ -975,6 +989,7 @@
         grid.appendChild(makeMeta("Purchase Cost", d.cost));
         grid.appendChild(makeMeta("Registrar", d.registrar));
         grid.appendChild(makeMeta("Expiry Date", d.expiry));
+        grid.appendChild(makeMeta("Renewal & Auto-Renew", d.renewalWarning));
         grid.appendChild(makeMeta("Automatic Renewal Countdown", daysUntilText(d.expiry)));
         grid.appendChild(makeMeta("Suggested Prices", "Quick: " + d.quickPrice + " | Normal: " + d.normalPrice + " | Patient: " + d.patientPrice));
         grid.appendChild(makeMeta("Marketplace", d.marketplace));
@@ -1289,14 +1304,16 @@
       renderWatchlist();
     });
 
-    // JSON Export & Import Backup
+    // JSON Export & Import Backup (includes domains, events, watchlist, ipoNotes, wizardStep)
     document.getElementById("btn-export-json").addEventListener("click", () => {
       const payload = {
-        version: 1,
+        version: 2,
         exportedAt: new Date().toISOString(),
         domains,
         events,
-        watchlist
+        watchlist,
+        ipoNotes: ipoInput.value.trim(),
+        wizardStep
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1330,6 +1347,15 @@
             watchlist = data.watchlist;
             saveJson("ds_watchlist_v1", watchlist);
           }
+          if (typeof data.ipoNotes === "string") {
+            ipoInput.value = data.ipoNotes;
+            try { localStorage.setItem("ds_ipo_notes_v1", data.ipoNotes); } catch (ex) {}
+          }
+          if (typeof data.wizardStep === "number") {
+            wizardStep = data.wizardStep;
+            try { localStorage.setItem("ds_wizard_step_v1", String(wizardStep)); } catch (ex) {}
+          }
+          renderWizard();
           renderOverview();
           renderDomains();
           renderEvents();
