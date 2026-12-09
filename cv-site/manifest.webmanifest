@@ -1,0 +1,22 @@
+{
+  "name": "David Linacre \u2014 Digital Studio",
+  "short_name": "David Digital",
+  "description": "Creative websites, digital projects and CV by David Linacre.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#091714",
+  "theme_color": "#091714",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
